@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio — Animación & Arte Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --fg: #f0ece4;
+    --accent: #e8d5a3;
+    --muted: #5a5650;
+    --line: rgba(240,236,228,0.1);
+    --hover: rgba(232,213,163,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 18px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CURSOR ── */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(232,213,163,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, width 0.3s ease, height 0.3s ease;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 3.5rem;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.9) 0%, transparent 100%);
+  }
+
+  section, .discipline-section {
+    scroll-margin-top: 80px;
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg);
+    text-decoration: none;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  /* ── SECTIONS ── */
+  section { min-height: 100vh; }
+
+  /* ── HERO ── */
+  #inicio {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(232,213,163,0.04) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(232,213,163,0.03) 0%, transparent 60%);
+  }
+
+  .hero-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 30ch;
+    line-height: 1.8;
+  }
+
+  .hero-scroll {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-scroll::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--muted);
+    animation: lineGrow 1.5s ease 1s both;
+  }
+
+  @keyframes lineGrow {
+    from { width: 0; } to { width: 40px; }
+  }
+
+  /* ── SOBRE MÍ ── */
+  #sobre {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3.5rem;
+    gap: 6rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .sobre-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(8rem, 15vw, 14rem);
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(240,236,228,0.04);
+    line-height: 1;
+    position: absolute;
+    left: 3.5rem;
+    pointer-events: none;
+  }
+
+  .section-tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  .sobre-text {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: rgba(240,236,228,0.65);
+    margin-bottom: 1.5rem;
+  }
+
+  .sobre-right { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .skill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--line);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .skill-bar {
+    width: 120px;
+    height: 1px;
+    background: var(--line);
+    position: relative;
+  }
+
+  .skill-bar-fill {
+    position: absolute;
+    left: 0; top: 0;
+    height: 100%;
+    background: var(--accent);
+    transition: width 1.2s ease;
+    width: 0;
+  }
+
+  /* ── DISCIPLINAS ── */
+  .discipline-section {
+    border-top: 1px solid var(--line);
+    padding: 8rem 3.5rem;
+  }
+
+  .discipline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 5rem;
+  }
+
+  .discipline-left { max-width: 40ch; }
+  .discipline-right {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: right;
+    line-height: 2;
+  }
+
+  /* ── PROYECTOS GRID ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+  }
+
+  .project-item {
+    background: var(--bg);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s ease;
+    cursor: none;
+  }
+
+  .project-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--hover);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .project-item:hover { background: #111; }
+  .project-item:hover::after { opacity: 1; }
+
+  .project-placeholder {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: rgba(240,236,228,0.04);
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .placeholder-icon {
+    font-size: 2rem;
+    opacity: 0.15;
+  }
+
+  .project-placeholder iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  .project-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .project-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin-bottom: 0.6rem;
+    line-height: 1.2;
+  }
+
+  .project-meta {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ── CONTACTO ── */
+  #contacto {
+    border-top: 1px solid var(--line);
+    padding: 8rem 3.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 70vh;
+  }
+
+  .contact-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 7rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+
+  .contact-title em { font-style: italic; color: var(--accent); }
+
+  .contact-links {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .contact-link {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fg);
+    text-decoration: none;
+    opacity: 0.4;
+    transition: opacity 0.2s, color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .contact-link:hover { opacity: 1; color: var(--accent); }
+
+  .contact-link::before {
+    content: '→';
+    font-style: normal;
+    transition: transform 0.2s;
+  }
+
+  .contact-link:hover::before { transform: translateX(4px); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 2rem 3.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer span {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    nav { padding: 1.5rem 2rem; }
+    .nav-links { display: none; }
+    #inicio, .discipline-section, #contacto, footer { padding-left: 2rem; padding-right: 2rem; }
+    #sobre { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .discipline-header { flex-direction: column; gap: 1rem; }
+    .hero-bottom { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  }
+
+  .projects-grid--two {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .project-thumb-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .project-thumb {
+    cursor: pointer;
+    position: relative;
+    background: rgba(240,236,228,0.04);
+    transition: background 0.3s ease;
+  }
+
+  .project-thumb:hover { background: rgba(232,213,163,0.08); }
+
+  .play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fg);
+    transition: transform 0.3s ease;
+  }
+
+  .project-thumb:hover .play-overlay { transform: scale(1.1); }
+
+  /* ── VIDEO WRAPPERS ── */
+  .video-wrapper {
+    width: 100%;
+    aspect-ratio: 16/9;
+    position: relative;
+    overflow: hidden;
+    background: rgba(240,236,228,0.04);
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+  }
+
+  .video-thumb-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.5);
+    transition: filter 0.3s ease;
+  }
+
+  .video-wrapper:hover .video-thumb-img { filter: brightness(0.35); }
+
+  .video-thumb-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    z-index: 2;
+  }
+
+  .play-btn {
+    transition: transform 0.3s ease;
+  }
+  .video-wrapper:hover .play-btn { transform: scale(1.12); }
+
+  .video-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    opacity: 0.8;
+  }
+
+  .video-wrapper iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  .source-badge {
+    position: absolute;
+    bottom: 0.8rem;
+    right: 0.8rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    opacity: 0.7;
+  }
+
+  @media (max-width: 860px) {
+    .projects-grid--two { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#inicio">Portafolio</a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre mí</a></li>
+    <li><a href="#animacion">Animación 2D</a></li>
+    <li><a href="#modelado">Modelado 3D</a></li>
+    <li><a href="#montaje">Montaje</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-label">Portafolio Estudiantil &nbsp;·&nbsp; Arte Digital</div>
+  <h1 class="hero-title">
+    Diseño<br>
+    en <em>movimiento</em>
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">Animación 2D · Modelado 3D<br>Montaje &amp; Edición</p>
+    <span class="hero-scroll">Explorar</span>
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section id="sobre">
+  <div class="reveal">
+    <span class="section-tag">— 01 &nbsp; Sobre mí</span>
+    <h2 class="section-title">Estudiante de<br><em>Artes Digitales</em></h2>
+    <p class="sobre-text">
+      Soy estudiante apasionado por las artes digitales y la narrativa visual. Mi trabajo integra tres disciplinas que, juntas, me permiten construir mundos desde cero: la fluidez del movimiento en 2D, la profundidad del espacio 3D y la precisión del montaje.
+    </p>
+    <p class="sobre-text">
+      Reemplaza este texto con tu propia presentación personal.
+    </p>
+  </div>
+  <div class="sobre-right reveal">
+    <div class="skill-item">
+      Animación 2D
+      <div class="skill-bar"><div class="skill-bar-fill" data-width="85%"></div></div>
+    </div>
+    <div class="skill-item">
+      Modelado 3D
+      <div class="skill-bar"><div class="skill-bar-fill" data-width="75%"></div></div>
+    </div>
+    <div class="skill-item">
+      Montaje &amp; Edición
+      <div class="skill-bar"><div class="skill-bar-fill" data-width="90%"></div></div>
+    </div>
+    <div class="skill-item">
+      Dirección de Arte
+      <div class="skill-bar"><div class="skill-bar-fill" data-width="70%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ANIMACIÓN 2D -->
+<section class="discipline-section" id="animacion">
+  <div class="discipline-header reveal">
+    <div class="discipline-left">
+      <span class="section-tag">— 02 &nbsp; Animación 2D</span>
+      <h2 class="section-title">Movimiento<br>&amp; <em>Narrativa</em></h2>
+    </div>
+    <div class="discipline-right">
+      Frame a frame<br>
+      After Effects · Toon Boom<br>
+      Adobe Animate
+    </div>
+  </div>
+  <div class="projects-grid projects-grid--two reveal">
+
+    <!-- A-001: Google Drive -->
+    <div class="project-item">
+      <div class="video-wrapper" data-src="https://drive.google.com/file/d/1JB-8NTAlYLQHhclizRGO2RX1ZvuLbp4c/preview" data-type="drive">
+        <div class="video-thumb-inner">
+          <div class="play-btn">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+              <circle cx="28" cy="28" r="27" stroke="rgba(232,213,163,0.6)" stroke-width="1"/>
+              <polygon points="22,16 44,28 22,40" fill="rgba(232,213,163,0.9)"/>
+            </svg>
+          </div>
+          <div class="video-label">
+            <span class="video-source-icon">&#9654;</span> Ver en Google Drive
+          </div>
+        </div>
+      </div>
+      <div class="project-num">A — 001</div>
+      <div class="project-name">Corto Animado</div>
+      <div class="project-meta">Animación 2D</div>
+    </div>
+
+    <!-- A-002: YouTube -->
+    <div class="project-item">
+      <div class="video-wrapper" data-src="https://www.youtube.com/embed/A_X9Vhn5cmA?autoplay=1" data-type="youtube" data-thumb="https://img.youtube.com/vi/A_X9Vhn5cmA/maxresdefault.jpg">
+        <img class="video-thumb-img" src="https://img.youtube.com/vi/A_X9Vhn5cmA/maxresdefault.jpg" alt="Proyecto 2D" loading="lazy">
+        <div class="video-thumb-inner">
+          <div class="play-btn">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+              <circle cx="28" cy="28" r="27" stroke="rgba(232,213,163,0.6)" stroke-width="1"/>
+              <polygon points="22,16 44,28 22,40" fill="rgba(232,213,163,0.9)"/>
+            </svg>
+          </div>
+          <div class="video-label">
+            <span class="video-source-icon">&#9654;</span> Reproducir
+          </div>
+        </div>
+      </div>
+      <div class="project-num">A — 002</div>
+      <div class="project-name">Proyecto 2D</div>
+      <div class="project-meta">Animación 2D</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MODELADO 3D -->
+<section class="discipline-section" id="modelado">
+  <div class="discipline-header reveal">
+    <div class="discipline-left">
+      <span class="section-tag">— 03 &nbsp; Modelado 3D</span>
+      <h2 class="section-title">Volumen<br>&amp; <em>Espacio</em></h2>
+    </div>
+    <div class="discipline-right">
+      Render y texturizado<br>
+      Blender · Maya · ZBrush<br>
+      Cinema 4D
+    </div>
+  </div>
+  <div class="projects-grid reveal">
+    <div class="project-item">
+      <div class="project-placeholder"><span class="placeholder-icon">◈</span></div>
+      <div class="project-num">M — 001</div>
+      <div class="project-name">Personaje Estilizado</div>
+      <div class="project-meta">2025 · Modelado de Personajes</div>
+    </div>
+    <div class="project-item">
+      <div class="project-placeholder"><span class="placeholder-icon">◈</span></div>
+      <div class="project-num">M — 002</div>
+      <div class="project-name">Escenario Urbano</div>
+      <div class="project-meta">2024 · Diseño de Entornos</div>
+    </div>
+    <div class="project-item">
+      <div class="project-placeholder"><span class="placeholder-icon">◈</span></div>
+      <div class="project-num">M — 003</div>
+      <div class="project-name">Render de Producto</div>
+      <div class="project-meta">2024 · Visualización 3D</div>
+    </div>
+  </div>
+</section>
+
+<!-- MONTAJE Y EDICIÓN -->
+<section class="discipline-section" id="montaje">
+  <div class="discipline-header reveal">
+    <div class="discipline-left">
+      <span class="section-tag">— 04 &nbsp; Montaje &amp; Edición</span>
+      <h2 class="section-title">Ritmo<br>&amp; <em>Tiempo</em></h2>
+    </div>
+    <div class="discipline-right">
+      Narrativa audiovisual<br>
+      Premiere Pro · DaVinci Resolve<br>
+      Final Cut Pro
+    </div>
+  </div>
+  <div class="projects-grid reveal">
+    <div class="project-item">
+      <div class="project-placeholder"><span class="placeholder-icon">⬛</span></div>
+      <div class="project-num">E — 001</div>
+      <div class="project-name">Cortometraje</div>
+      <div class="project-meta">2025 · Narrativa Audiovisual</div>
+    </div>
+    <div class="project-item">
+      <div class="project-placeholder"><span class="placeholder-icon">⬛</span></div>
+      <div class="project-num">E — 002</div>
+      <div class="project-name">Videoclip</div>
+      <div class="project-meta">2025 · Producción Visual</div>
+    </div>
+    <div class="project-item">
+      <div class="project-placeholder"><span class="placeholder-icon">⬛</span></div>
+      <div class="project-num">E — 003</div>
+      <div class="project-name">Documental Corto</div>
+      <div class="project-meta">2024 · Edición Avanzada</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="reveal">
+    <span class="section-tag" style="margin-bottom:2rem;">— 05 &nbsp; Contacto</span>
+    <h2 class="contact-title">Hablemos<br><em>juntos</em></h2>
+  </div>
+  <div class="contact-links reveal">
+    <a class="contact-link" href="/cdn-cgi/l/email-protection#c7b3b2a2aaa6aeab87a4a8b5b5a2a8e9a4a8aa">Email</a>
+    <a class="contact-link" href="#">Instagram</a>
+    <a class="contact-link" href="#">Behance</a>
+    <a class="contact-link" href="#">LinkedIn</a>
+    <a class="contact-link" href="#">Vimeo</a>
+  </div>
+</section>
+
+<footer>
+  <span>Portafolio Estudiantil &nbsp;·&nbsp; Artes Digitales</span>
+  <span>2024 – 2025</span>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Video wrappers: YouTube loads iframe on click, Drive opens in new tab
+  document.querySelectorAll('.video-wrapper').forEach(wrapper => {
+    wrapper.addEventListener('click', () => {
+      const src = wrapper.dataset.src;
+      const type = wrapper.dataset.type;
+      if (type === 'youtube') {
+        wrapper.innerHTML = `<iframe src="${src}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      } else {
+        window.open(src, '_blank');
+      }
+    });
+  });
+
+  // Smooth scroll nav
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('section[id], .discipline-section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const scrollSpy = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.style.opacity = '0.5');
+        const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+        if (active) active.style.opacity = '1';
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => scrollSpy.observe(s));
+
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  (function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // Animate skill bars
+        e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          bar.style.width =
